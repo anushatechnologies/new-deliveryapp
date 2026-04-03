@@ -15,8 +15,8 @@
       "**/*"
     ],
     "android": {
-      "versionCode": 62,
-      "package": "com.Anushadeliverypartner",
+      "versionCode": 71,
+      "package": "com.Anushadeliverypartnerapp",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#FFFFFF"
@@ -69,9 +69,3 @@
     }
   }
 }
-
-
-
-
-
-

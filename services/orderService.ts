@@ -74,20 +74,20 @@ export const orderService = {
   },
 
   /** POST /api/delivery-orders/{orderNumber}/accept */
-  acceptOrder: async (orderNumber: string) => {
-    const res = await apiClient.post(`/api/delivery-orders/${encodeURIComponent(orderNumber)}/accept`);
+  acceptOrder: async (orderNumber: string, deliveryPersonId: number) => {
+    const res = await apiClient.post(`/api/delivery-orders/${encodeURIComponent(orderNumber)}/accept`, { deliveryPersonId });
     return res.data;
   },
 
   /** POST /api/delivery-orders/{orderNumber}/reject */
-  rejectOrder: async (orderNumber: string) => {
-    const res = await apiClient.post(`/api/delivery-orders/${encodeURIComponent(orderNumber)}/reject`);
+  rejectOrder: async (orderNumber: string, deliveryPersonId: number, reason?: string) => {
+    const res = await apiClient.post(`/api/delivery-orders/${encodeURIComponent(orderNumber)}/reject`, { deliveryPersonId, reason });
     return res.data;
   },
 
   /** POST /api/delivery-orders/{orderNumber}/update-location */
-  updateLocation: async (orderNumber: string, latitude: number, longitude: number) => {
-    const res = await apiClient.post(`/api/delivery-orders/${encodeURIComponent(orderNumber)}/update-location`, { latitude, longitude });
+  updateLocation: async (orderNumber: string, deliveryPersonId: number, lat: number, lng: number) => {
+    const res = await apiClient.post(`/api/delivery-orders/${encodeURIComponent(orderNumber)}/update-location`, { deliveryPersonId, lat, lng });
     return res.data;
   },
 

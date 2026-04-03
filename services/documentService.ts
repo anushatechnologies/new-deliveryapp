@@ -6,14 +6,14 @@ export const documentService = {
     formData.append('deliveryPersonId', deliveryPersonId.toString());
     formData.append('documentType', documentType);
     if (documentNumber) formData.append('documentNumber', documentNumber);
-    
+
     // Parse file info
     const filename = fileUri.split('/').pop() || 'document.jpg';
     const match = /\.(\w+)$/.exec(filename);
     const type = match ? `image/${match[1]}` : `image/jpeg`;
-    
+
     formData.append('file', { uri: fileUri, name: filename, type } as any);
-    
+
     const res = await apiClient.post('/api/documents/upload', formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     });
@@ -21,6 +21,14 @@ export const documentService = {
   },
   getValidationRules: async () => {
     const res = await apiClient.get('/api/documents/validation-rules');
+    return res.data;
+  },
+  getDocumentById: async (documentId: number) => {
+    const res = await apiClient.get(`/api/documents/${documentId}`);
+    return res.data;
+  },
+  deleteDocument: async (documentId: number) => {
+    const res = await apiClient.delete(`/api/documents/${documentId}`);
     return res.data;
   }
 };
